@@ -83,7 +83,7 @@ h1{font:italic 500 clamp(40px,8vw,76px)/1 var(--serif);margin:0 0 10px;text-wrap
 const $=i=>document.getElementById(i), APP=$('app').innerHTML, GIFT=window.GIFT, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), PI=Math.PI;
 /* ---------- the story: everything the editor can change ---------- */
-const START={museum:'The museum of us',a:'Alex',b:'Sam',
+const START={museum:'The museum of us',a:'Grim',b:'you',
  looks:[{style:'short',hair:'#1d1718',skin:'#f0c4a4',top:'#f7f4f2',bottom:'#1b191e'},{style:'long',hair:'#d9728c',skin:'#f6d0b8',top:'#9dbbe3',bottom:'#4c5a72'}],
  gift:['I brought you something…','These are for you.','And so is all of this. ♡'],
  mem:[['The first hello','I almost didn’t go that day. Imagine.'],['Two coffees, four hours','They had to ask us to leave.'],['Our beach','You found the only shell worth keeping.'],['Lost, happily','Wrong train, right person.'],['Under the same sky','However far, we had the same moon.'],['Rain check','One umbrella was plenty.'],['The big climb','You said “five more minutes” eleven times.'],['Another year of you','I already know my wish.']].map(([title,line])=>({title,line,img:''})),
@@ -160,7 +160,7 @@ function signs(){const it=p=>`italic 500 ${p}px Newsreader,Georgia,serif`,bo=p=>
  ({x,c}=scr);x.fillStyle='#ffe6ec';x.fillRect(0,0,c.width,c.height);x.textAlign='center';x.textBaseline='middle';if(catImg.complete&&catImg.naturalWidth)x.drawImage(catImg,476,90,200,167);x.fillStyle='#5a1238';fit(x,M.question,1050,64,bo);x.fillText(M.question,576,320);
  x.font=bo(40);[['YES','#23865a',330],['NO','#d5314b',592]].forEach(([s,f,X])=>{x.fillStyle=f;x.fillRect(X,410,230,96);x.fillStyle='#fff';x.fillText(s,X+115,460)});
  [sign,lsign,scr].forEach(p=>p.t.needsUpdate=true);
- $('tname').textContent=M.museum;$('tsub').textContent=`${M.a} made this for ${M.b}. Come and see.`}
+ $('tname').textContent=M.museum;$('tsub').textContent=`${M.a} made this for ${M.b} 💕🫶🏼 Come and see.`}
 /* frames */
 const frames=M.mem.map((_,i)=>{const s=i%2?1:-1,z=-7-9.5*(i>>1),g=new T.Group();g.position.set(s*6.98,3.05,z);g.rotation.y=-s*PI/2;S.add(g);
  const f=box(1,1,.12,GOLD,0,0,.06,g),m=box(1,1,.03,new T.MeshBasicMaterial({color:lin('#fffaf6')}),0,0,.13,g),p=add(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:lin('#f4f0ee')}),0,0,.155,g);
@@ -357,7 +357,7 @@ ${[0,1].map(i=>`<h3 id="ln${i}"></h3><div class="look"><label>Hair length<select
 <button class="rose" id="dl">Download the gift</button><p class="note" id="dlmsg" role="status"></p>
 <label>Link to your gift<input id="url" type="url" placeholder="https://"></label><canvas id="qr" width="1000" height="1000" hidden></canvas><button id="qrdl" hidden>Download heart QR</button>`;
  const bind=(id,o,k,after)=>{const e=$(id);e.value=o[k];e.addEventListener('input',()=>{o[k]=e.value;save();after&&after()})};
- const nm=()=>{[M.a,M.b].forEach((n,i)=>$('ln'+i).textContent=(n||'Someone')+'’s look')};nm();
+ const nm=()=>{[M.a,M.b].forEach((n,i)=>$('ln'+i).textContent=n==='you'?'Their look':(n||'Someone')+'’s look')};nm();
  ['a','b','museum','question','reply','lhead','letter','sign'].forEach(k=>bind('f-'+k,M,k,()=>{signs();nm()}));
  M.gift.forEach((_,i)=>bind('g'+i,M.gift,i));M.looks.forEach((l,i)=>Object.keys(l).forEach(k=>bind(`l${i}-${k}`,l,k,()=>{clearTimeout(editor.s);editor.s=setTimeout(swap,60)})));
  M.mem.forEach((m,i)=>{bind('mt'+i,m,'title');bind('ml'+i,m,'line');$('mi'+i).src=src(i);$('mf'+i).onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);m.img=c.toDataURL('image/jpeg',.84);$('mi'+i).src=m.img;hang(i);save();URL.revokeObjectURL(u)};im.onerror=()=>{$('saved').textContent='That photo couldn’t be opened. Try a JPEG or PNG.';$('saved').scrollIntoView()};im.src=u}});
@@ -373,6 +373,6 @@ const edit=()=>{$('edit').hidden=false;$('eclose').focus()};$('open1').onclick=$
 if(GIFT)$('open1').hidden=$('open2').hidden=true;
 const start=()=>{signs();M.mem.forEach((_,i)=>hang(i));if(!GIFT)editor()};start();
 document.fonts&&Promise.all(['italic 500 20px Newsreader','800 20px Nunito'].map(f=>document.fonts.load(f))).then(signs,()=>{});
-if(!GIFT)store('readonly').then(d=>{if(d){Object.assign(M,d);swap();start()}}).catch(()=>{});
+if(!GIFT)store('readonly').then(d=>{if(d){if(d.a==='Alex'&&d.b==='Sam'){d.a=START.a;d.b=START.b}Object.assign(M,d);swap();start()}}).catch(()=>{});
 }}
 </script></body></html>
